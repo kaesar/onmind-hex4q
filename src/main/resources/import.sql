@@ -1,0 +1,3 @@
+INSERT INTO roles (id, name, created_at) VALUES (NEXT VALUE FOR roles_SEQ, 'ADMIN', CURRENT_TIMESTAMP);
+INSERT INTO roles (id, name, created_at) VALUES (NEXT VALUE FOR roles_SEQ, 'USER', CURRENT_TIMESTAMP);
+INSERT INTO roles (id, name, created_at) VALUES (NEXT VALUE FOR roles_SEQ, 'MODERATOR', CURRENT_TIMESTAMP);
