@@ -12,7 +12,7 @@ Hexagonal (ports & adapters) template on Quarkus 4, using imperative REST, Panac
 ## Architecture
 - **Domain**: Pure business logic (Models, Services, Exceptions)
 - **Application**: Orchestration (Ports in/out, Use Cases, DTOs, Mappers)
-- **Infrastructure**: Adapters (Controllers, Persistence, Storage, WebClients, Events)
+- **Infrastructure**: Adapters (Controllers, Persistence, Storage, WebClients, Events, Cache)
 - **Transverse**: Cross-cutting concerns (Logging, Global Exceptions, Resilience)
 
 ## Technologies
@@ -23,19 +23,22 @@ Hexagonal (ports & adapters) template on Quarkus 4, using imperative REST, Panac
 - **Hibernate ORM Panache** (Active Record)
 - **H2 Database** (In-memory)
 - **Azure Blob Storage SDK**
+- **Redis (Quarkus Redis Client)**
 - **SmallRye Messaging Kafka**
 - **SmallRye Fault Tolerance**
 - **JUnit 5 + RestAssured**
 
 ## Features
 - Hexagonal separation with Application Ports like my other project [hex4j](https://github.com/kaesar/onmind-hex4j)
-- Imperative programming model (blocking end-to-end)
+- **Imperative** programming model with blocking endpoints executed on **Virtual Threads** (Java 25)
 - Panache Active Record pattern (no repositories needed)
 - Centralized error handling with standardized JSON responses
 - Resilience guards (Circuit Breaker, Bulkhead, Rate Limit) for outbound calls
+- Redis cache for ABC sheet queries
 - Email notifications via SMTP (Quarkus Mailer)
 - Automatic seed data in dev/test from `data-dev.sql` / `data-test.sql`
 - Structured logging with Request ID and MDC (Mapped Diagnostic Context)
+- YAML configuration (`application.yml`)
 
 ## Getting Started
 
@@ -89,9 +92,10 @@ Summary of infrastructure adapters in this template compared to the Spring Boot 
 | **Messaging** | SmallRye Reactive Messaging (Kafka) | Spring Kafka |
 | **HTTP Client** | MicroProfile REST Client (ABC/XDB) | RestClient |
 | **Notification** | Quarkus Mailer (SMTP) | Spring Mail |
-| **Storage** | Azure Blob Storage SDK (XFM) | S3 SDK |
+| **Storage** | Azure Blob SDK (XFM) | S3 SDK |
+| **Cache** | Quarkus Redis Client | Spring Data Redis |
 
-> Uses **Quarkus** for cloud-native (Kubernetes), higher performance, smaller scope in infrastructure adapters implemented (currently Web-Client, Kafka messaging, Blob Storage, Email notifications).
+> Uses Quarkus for cloud-native (Kubernetes), higher performance, smaller scope in infrastructure adapters currently implemented (currently Web-Client, Kafka messaging, Blob Storage, Email notifications, Redis cache).
 
 ## Documentation
 - **English**: this file.

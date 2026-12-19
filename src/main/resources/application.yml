@@ -1,0 +1,130 @@
+quarkus:
+  application:
+    name: hex4q
+  banner:
+    enabled: false
+
+  datasource:
+    db-kind: h2
+
+  hibernate-orm:
+    log:
+      sql: true
+
+  rest:
+    blocking:
+      signatures:
+        execution:
+          mode: virtual-thread
+
+  rest-client:
+    "abc-api":
+      url: "${ABC_BASE_URL:http://localhost:9990}"
+
+  redis:
+    hosts: "redis://localhost:6379"
+    timeout: 500ms
+    health:
+      enabled: false
+
+  mailer:
+    from: hex4q@localhost
+    host: localhost
+    port: 1025
+    start-tls: disabled
+    login: disabled
+    mock: false
+
+  log:
+    level: INFO
+    category:
+      "co.onmind.hex":
+        level: DEBUG
+    console:
+      format: "%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
+
+  messaging:
+    health:
+      enabled: false
+  kafka:
+    health:
+      enabled: false
+    devservices:
+      enabled: false
+
+app:
+  xdb:
+    cache:
+      enabled: true
+      ttl-seconds: 300
+  blob:
+    endpoint: "${XFM_BLOB_ENDPOINT:http://localhost:8793/blob}"
+    account: "${XFM_BLOB_ACCOUNT:xfm}"
+    key: "${XFM_BLOB_KEY:}"
+  kafka:
+    enabled: false
+  resilience:
+    abc:
+      max-concurrent-calls: 20
+      rate-limit-per-period: 50
+    blob:
+      max-concurrent-calls: 10
+      rate-limit-per-period: 20
+  notification:
+    email:
+      endpoint-enabled: false
+
+"%dev":
+  quarkus:
+    test:
+      continuous-testing: disabled
+    datasource:
+      jdbc:
+        url: "jdbc:h2:mem:hex4q;DB_CLOSE_DELAY=-1"
+    hibernate-orm:
+      schema-management:
+        strategy: drop-and-create
+      data-management:
+        init-script: data-dev.sql
+
+"%test":
+  quarkus:
+    datasource:
+      jdbc:
+        url: "jdbc:h2:mem:hex4q-test;DB_CLOSE_DELAY=-1"
+    hibernate-orm:
+      schema-management:
+        strategy: drop-and-create
+      data-management:
+        init-script: data-test.sql
+    mailer:
+      mock: true
+  app:
+    notification:
+      email:
+        endpoint-enabled: true
+
+"%kafka":
+  app:
+    kafka:
+      enabled: true
+  quarkus:
+    log:
+      category:
+        "org.apache.kafka.clients":
+          level: ERROR
+  kafka:
+    bootstrap:
+      servers: "${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+  mp:
+    messaging:
+      outgoing:
+        "hex4q-out":
+          connector: smallrye-kafka
+          key:
+            serializer: org.apache.kafka.common.serialization.StringSerializer
+          value:
+            serializer: org.apache.kafka.common.serialization.StringSerializer
+          max-block-ms: 1000
+          request-timeout-ms: 5000
+          delivery-timeout-ms: 5000
