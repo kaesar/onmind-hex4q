@@ -1,6 +1,6 @@
 package co.onmind.hex.infrastructure.persistence.entities;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntity;
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -10,7 +10,11 @@ import java.util.List;
 @Table(name = "roles", uniqueConstraints = {
     @UniqueConstraint(columnNames = "name", name = "uk_role_name")
 })
-public class RoleEntity extends PanacheEntity {
+public class RoleEntity extends PanacheEntityBase {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
     
     @Column(nullable = false, length = 100)
     public String name;

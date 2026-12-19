@@ -38,6 +38,10 @@ public class GlobalExceptionHandler implements ExceptionMapper<Throwable> {
             return map(Response.Status.SERVICE_UNAVAILABLE, "SERVICE_UNAVAILABLE", 
                 "The downstream service is temporarily unavailable, please retry later.");
         }
+
+        if (exception instanceof jakarta.ws.rs.WebApplicationException wae) {
+            return wae.getResponse();
+        }
         
         logger.error("Unexpected error occurred", exception);
         return map(Response.Status.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", 

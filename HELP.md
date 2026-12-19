@@ -68,6 +68,8 @@ entity.persist();
 
 Esto simplifica la infraestructura eliminando interfaces de repositorio innecesarias en esta arquitectura.
 
+Además, se incluye carga automática de datos semilla para entornos de desarrollo y pruebas mediante los scripts `data-dev.sql` y `data-test.sql` configurados en las propiedades de Hibernate ORM.
+
 ## Resiliencia
 
 Se han definido Guards programáticos para los adaptadores de salida (`abc` y `blob`):
@@ -83,6 +85,16 @@ app.resilience.abc.rate-limit-per-period=50
 ```
 
 ## Configuración de Adaptadores
+
+### Notificaciones (Email)
+
+Implementación de envíos mediante SMTP usando Quarkus Mailer.
+
+- **Adaptador**: `SmtpEmailAdapter` integrado con el emulador OnMind-XIN.
+- **Configuración**: `quarkus.mailer.*` apuntando a `localhost:1025`.
+- **Modo Mock**: En tests se utiliza `MockMailbox`.
+- **HTML**: Soporte opcional para contenido HTML.
+- **Seguridad**: Gate en runtime mediante `app.notification.email.endpoint-enabled` (devuelve 404 si está inactivo).
 
 ### Blob Storage (vía XFM)
 La plantilla apunta por defecto a OnMind-XFM en el puerto 8793.
